@@ -154,6 +154,38 @@ html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
 ::-webkit-scrollbar-thumb:hover{border-width:1px}
 .code::-webkit-scrollbar{height:6px}
 @supports not selector(::-webkit-scrollbar){html{scrollbar-color:#6d5ef6 #060a18}}
+.hero{isolation:isolate}#net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+h1 span+span b{background-image:linear-gradient(100deg,#8b5cf6,#3b82f6,#22d3ee,#f0abfc,#8b5cf6);background-size:250% 100%;animation:up .9s 1.15s both,shine 6s 2s linear infinite}
+@keyframes shine{to{background-position:250% 0}}
+.stage:before{content:"";position:absolute;inset:60px 30px;z-index:-1;background:linear-gradient(120deg,#8b5cf6,#22d3ee);filter:blur(50px);animation:glow 3.5s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.2;transform:scale(.9)}to{opacity:.55;transform:scale(1.05)}}
+.code pre{animation:write 2.4s 1.2s steps(24) both}@keyframes write{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.strip{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;background:#ffffff05}
+.track{display:flex;width:max-content;animation:run 30s linear infinite}.strip:hover .track{animation-play-state:paused}
+.track span{display:flex;align-items:center;gap:10px;margin-right:56px;white-space:nowrap;font-weight:600;color:var(--mu)}
+.track img{width:36px;height:36px;padding:6px;border-radius:10px;background:#f5f7ff}
+@keyframes run{to{transform:translateX(-50%)}}
+.js .groups .rv.in .tile{animation:pop .6s calc(var(--i)*.1s) backwards cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-12deg)}}
+.js main .rv.in li{animation:slide .6s backwards}.js main .rv.in li:nth-child(2){animation-delay:.15s}.js main .rv.in li:nth-child(3){animation-delay:.3s}.js main .rv.in li:nth-child(4){animation-delay:.45s}
+@keyframes slide{from{opacity:0;transform:translateX(-24px)}}
+.job:after{content:"";position:absolute;left:-39px;top:34px;width:16px;height:16px;border-radius:50%;border:2px solid var(--c);animation:ping 2s ease-out infinite}
+@keyframes ping{to{transform:scale(2.8);opacity:0}}
+.seats i:nth-of-type(3n){animation:blink 2.4s infinite alternate}.seats i:nth-of-type(7n){animation:blink 1.6s .5s infinite alternate}
+.store i{animation:lift 2s ease-in-out infinite alternate}.store i:nth-of-type(2n){animation-delay:-1s}
+@keyframes blink{to{opacity:.25}}@keyframes lift{to{transform:translateY(-7px)}}
+.btn{position:relative;overflow:hidden}.btn.p:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff5 50%,transparent 65%);animation:sweep 3s infinite}
+@keyframes sweep{from{transform:translateX(-100%)}60%,to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.strip .track{flex-wrap:wrap;width:auto;justify-content:center}#net{display:none}}
+.contact .wrap{margin-inline:auto}
+.contact h2{background:linear-gradient(100deg,#eef1ff,#8b5cf6,#22d3ee,#eef1ff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+.links>.glass{--a:#8b5cf6;display:grid;grid-template-columns:52px minmax(0,1fr) 16px;column-gap:16px;align-items:center;position:relative;overflow:hidden;font-weight:600}
+.links>.glass:nth-child(2){--a:#22d3ee}.links>.glass:nth-child(3){--a:#a5b4fc}.links>.glass:nth-child(4){--a:#3b82f6}
+.links>.glass:hover{transform:translateY(-6px);border-color:var(--a);box-shadow:0 14px 40px #0006,0 0 30px color-mix(in srgb,var(--a) 40%,transparent)}
+.links>.glass:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 0 50%,var(--a),transparent 65%);opacity:.12;transition:opacity .3s}.links>.glass:hover:before{opacity:.32}
+.links small{font-weight:400}.ci{grid-row:span 2;display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:#f5f7ff;color:#111a3a;transition:transform .35s}
+.glass:hover .ci{transform:rotate(-8deg) scale(1.1)}.ci svg,.ci img{width:28px;height:28px}
+.links>.glass>.txt{grid-column:2}.go{grid-column:3;grid-row:1/span 2;color:var(--a);transition:transform .3s}.glass:hover .go{transform:translate(4px,-4px)}
 </style>
 </head>
 <body>
@@ -245,11 +277,11 @@ html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
 (()=>{
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer: fine)').matches;
-const names={html5:'HTML5',css3:'CSS3',javascript:'JavaScript',angular:'Angular',tailwindcss:'Tailwind CSS',nodejs:'Node.js',express:'Express.js',mysql:'MySQL',github:'GitHub',postman:'Postman',visualstudio:'Visual Studio'};
-const src=k=>`https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${k}/${k}-original.svg`;
+const names={html5:'HTML5',css3:'CSS3',javascript:'JavaScript',angular:'Angular',tailwindcss:'Tailwind CSS',nodejs:'Node.js',express:'Express.js',mysql:'MySQL',github:'GitHub',postman:'Postman',visualstudio:'Visual Studio',antigravity:'Antigravity'};
+const src=k=>k==='antigravity'?'https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/antigravity-color.svg':`https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${k}/${k}-original.svg`;
 const icon=k=>`<img src="${src(k)}" alt="" loading="lazy" width="40" height="40" data-f="${names[k].slice(0,2)}">`;
 
-$('#groups').innerHTML=[['Frontend','html5 css3 javascript angular tailwindcss'],['Backend','nodejs express'],['Database','mysql'],['Tools and platforms','github postman visualstudio']]
+$('#groups').innerHTML=[['Frontend','html5 css3 javascript angular tailwindcss'],['Backend','nodejs express'],['Database','mysql'],['Tools and platforms','github postman visualstudio antigravity']]
 .map(([t,l])=>`<div class="glass rv"><h3>${t}</h3><div class="tiles">${l.split(' ').map(k=>`<div class="tile"><span>${icon(k)}</span>${names[k]}</div>`).join('')}</div></div>`).join('');
 $$('.tags').forEach(e=>e.innerHTML=e.dataset.t.split(' ').map(k=>`<span>${icon(k)}${names[k]}</span>`).join(''));
 $$('.ui').forEach(e=>e.insertAdjacentHTML('beforeend','<i></i>'.repeat(e.dataset.n)));
@@ -321,6 +353,39 @@ new MutationObserver(move).observe(menu,{subtree:true,attributeFilter:['class']}
 addEventListener('resize',move);addEventListener('load',move);move();
 const r=document.getElementById('resume'),cv=r.cloneNode();
 cv.id='cv';cv.textContent='Resume';document.getElementById('burger').before(cv);
+})();
+</script>
+<script>
+(()=>{
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.tile').forEach(t=>t.style.setProperty('--i',[...t.parentNode.children].indexOf(t)));
+const items=[...document.querySelectorAll('.tile')].map(t=>{const i=t.querySelector('img'),n=t.lastChild.textContent;return `<span>${i?`<img src="${i.src}" alt="">`:''}${n}</span>`}).join('');
+const strip=document.createElement('div');strip.className='strip';strip.setAttribute('aria-hidden','true');
+strip.innerHTML=`<div class="track">${calm?items:items+items}</div>`;document.getElementById('home').after(strip);
+if(calm)return;
+const hero=document.getElementById('home'),c=document.createElement('canvas'),x=c.getContext('2d');c.id='net';c.setAttribute('aria-hidden','true');hero.prepend(c);
+let W,H,dots,on=true,m={x:-999,y:-999};
+const size=()=>{W=c.width=hero.clientWidth;H=c.height=hero.clientHeight;dots=Array.from({length:Math.min(80,W*H/14000|0)},()=>({x:Math.random()*W,y:Math.random()*H,a:Math.random()*.6-.3,b:Math.random()*.6-.3}))};
+const line=(p,q,max)=>{const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<max){x.globalAlpha=(1-d/max)*.5;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}};
+const draw=()=>{if(on){x.clearRect(0,0,W,H);x.strokeStyle='#6d8cff';x.fillStyle='#22d3ee';
+dots.forEach((p,i)=>{p.x=(p.x+p.a+W)%W;p.y=(p.y+p.b+H)%H;x.globalAlpha=.7;x.beginPath();x.arc(p.x,p.y,1.8,0,7);x.fill();for(let j=i+1;j<dots.length;j++)line(p,dots[j],120);line(p,m,170)})}
+requestAnimationFrame(draw)};
+hero.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();m={x:e.clientX-r.left,y:e.clientY-r.top}});
+hero.addEventListener('pointerleave',()=>m={x:-999,y:-999});
+new IntersectionObserver(a=>on=a[0].isIntersecting).observe(hero);
+let last=innerWidth;addEventListener('resize',()=>{if(innerWidth!==last){last=innerWidth;size()}});size();draw();
+})();
+</script>
+<script>
+(()=>{
+const line=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const brand=k=>`<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${k}/${k}-original.svg" alt="" onerror="this.replaceWith(this.dataset.f)" data-f="${k==='github'?'GH':'in'}">`;
+const icons=[line('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),line('<path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),brand('github'),brand('linkedin')];
+document.querySelectorAll('.links>a').forEach((a,i)=>{
+const label=a.querySelector('small'),value=document.createElement('span');value.className='txt';
+value.append(...[...a.childNodes].filter(n=>n!==label));label.className='txt';
+a.innerHTML=`<span class="ci" aria-hidden="true">${icons[i]}</span>`;a.append(label,value);
+a.insertAdjacentHTML('beforeend','<span class="go" aria-hidden="true">↗</span>')});
 })();
 </script>
 </body>
