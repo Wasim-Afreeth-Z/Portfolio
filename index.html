@@ -106,7 +106,7 @@ li:before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;bord
 .links .glass{padding:20px;overflow-wrap:anywhere}.links small{display:block;color:var(--mu)}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mu);text-align:center}
 .js .rv{opacity:0;transform:translateY(36px);transition:opacity .7s,transform .7s}
-.js .proj.rv:nth-of-type(odd){transform:translateX(-40px)}.js .proj.rv:nth-of-type(even){transform:translateX(40px)}
+.js .proj.rv:nth-of-type(odd):not(.in){transform:translateX(-40px)}.js .proj.rv:nth-of-type(even):not(.in){transform:translateX(40px)}
 .js .rv.in{opacity:1;transform:none}
 #cur{position:fixed;left:-16px;top:-16px;width:32px;height:32px;border:2px solid var(--c);border-radius:50%;pointer-events:none;z-index:40;opacity:0;transition:transform .12s ease-out,scale .2s,opacity .2s}
 #cur.big{scale:1.7}
@@ -137,6 +137,23 @@ header.on nav{background:#0b1128d9;backdrop-filter:blur(16px);border-color:var(-
 .logo{order:-1}#cv{order:1}#burger{order:2}
 @media(max-width:1100px) and (min-width:861px){.logo{font-size:0}#menu a{padding:6px 8px;font-size:.92rem}}
 img[src*="visualstudio-original"]{filter:hue-rotate(-55deg) saturate(1.5)}
+.cols>*,.about>*,.proj>*,.two>*,.groups>*,.links>*,.line>*{min-width:0}
+h3,.meta,.hero p{overflow-wrap:break-word}
+@media(max-width:860px){.cols,.about,.proj,.two,.groups{grid-template-columns:minmax(0,1fr)}
+.js .proj.rv:nth-of-type(n):not(.in){transform:translateY(36px)}
+.hero{min-height:auto;padding:110px 0 60px}.stage{padding:36px 0;transform:none!important}}
+@media(max-width:520px){h1{font-size:clamp(1.9rem,11vw,3rem)}h2{font-size:1.7rem}.role{font-size:1.2rem}
+.btns{flex-direction:column}.btn{text-align:center}nav.wrap{width:94%}.logo{font-size:1.05rem}#cv{padding:6px 12px}
+.float{width:42px;height:42px;padding:8px;border-radius:12px}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tile{width:auto}}
+@media(max-width:420px){.logo{font-size:0}}
+@media(prefers-reduced-motion:reduce){.js .proj.rv:nth-of-type(n):not(.in),.js .proj.rv:nth-of-type(n){transform:none}}
+html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
+::-webkit-scrollbar{width:12px}
+::-webkit-scrollbar-track{background:#060a18}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8b5cf6,#3b82f6,#22d3ee);border-radius:12px;border:3px solid #060a18}
+::-webkit-scrollbar-thumb:hover{border-width:1px}
+.code::-webkit-scrollbar{height:6px}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:#6d5ef6 #060a18}}
 </style>
 </head>
 <body>
