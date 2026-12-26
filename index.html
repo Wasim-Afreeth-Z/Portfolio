@@ -186,6 +186,20 @@ h1 span+span b{background-image:linear-gradient(100deg,#8b5cf6,#3b82f6,#22d3ee,#
 .links small{font-weight:400}.ci{grid-row:span 2;display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:#f5f7ff;color:#111a3a;transition:transform .35s}
 .glass:hover .ci{transform:rotate(-8deg) scale(1.1)}.ci svg,.ci img{width:28px;height:28px}
 .links>.glass>.txt{grid-column:2}.go{grid-column:3;grid-row:1/span 2;color:var(--a);transition:transform .3s}.glass:hover .go{transform:translate(4px,-4px)}
+.stage{perspective:900px;transform-style:preserve-3d}
+.code{animation:sway 7s ease-in-out infinite alternate}@keyframes sway{from{transform:rotateY(-14deg) rotateX(7deg)}to{transform:rotateY(12deg) rotateX(-5deg)}}
+.float{animation-name:orbit}@keyframes orbit{from{transform:translate3d(0,0,20px) rotateY(-30deg)}to{transform:translate3d(0,-18px,90px) rotateY(30deg)}}
+.orb{height:220px;perspective:1000px;overflow:hidden;display:grid;place-items:center;margin-bottom:30px}
+.ring{--r:270px;position:relative;width:72px;height:72px;transform-style:preserve-3d;animation:spin 22s linear infinite}
+.orb:hover .ring{animation-play-state:paused}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;border-radius:18px;background:#f5f7ff;box-shadow:0 0 30px #22d3ee55;transform:rotateY(calc(var(--n)*1deg)) translateZ(var(--r))}
+.ring img{width:44px;height:44px}
+@keyframes spin{from{transform:rotateX(-12deg) rotateY(0)}to{transform:rotateX(-12deg) rotateY(360deg)}}
+.js .groups>.rv:not(.in),.js .two>.rv:not(.in),.js .line>.rv:not(.in),.js .about>.rv:not(.in){transform:perspective(900px) rotateX(35deg) translateY(50px)}
+@media(max-width:520px){.orb{height:160px}.ring{--r:125px;width:48px;height:48px}.ring span{border-radius:12px}.ring img{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.orb{display:none}.js .rv.rv.rv:not(.in){transform:none}}
+.code{backdrop-filter:none;background:#0b1128}
+.job:before,.job:after{box-sizing:border-box;left:-40px}
 </style>
 </head>
 <body>
@@ -322,7 +336,7 @@ busy=false};
 addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(scroll)}},{passive:true});
 addEventListener('resize',scroll);scroll();
 
-const words=['Angular interfaces','Node.js APIs','MySQL-backed apps','reusable components'];
+const words=['Angular interfaces','Node.js APIs','MySQL-backed apps','scalable web applications','responsive web apps','REST API integrations','Express.js backends','Tailwind CSS layouts','secure JWT APIs','optimized user flows'];
 if(!calm){let w=0,n=words[0].length,d=-1;
 (function type(){
 const t=words[w];n+=d;$('#typed').textContent=t.slice(0,n);
@@ -386,6 +400,18 @@ const label=a.querySelector('small'),value=document.createElement('span');value.
 value.append(...[...a.childNodes].filter(n=>n!==label));label.className='txt';
 a.innerHTML=`<span class="ci" aria-hidden="true">${icons[i]}</span>`;a.append(label,value);
 a.insertAdjacentHTML('beforeend','<span class="go" aria-hidden="true">↗</span>')});
+})();
+</script>
+<script>
+(()=>{
+const imgs=[...document.querySelectorAll('.tile img')],orb=document.createElement('div');
+orb.className='orb';orb.setAttribute('aria-hidden','true');
+orb.innerHTML=`<div class="ring">${imgs.map((i,n)=>`<span style="--n:${n*360/imgs.length}"><img src="${i.src}" alt=""></span>`).join('')}</div>`;
+document.getElementById('groups').before(orb);
+if(!matchMedia('(pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.querySelectorAll('.groups .glass,.about .glass').forEach(c=>{
+c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(900px) rotateX(${(.5-(e.clientY-r.top)/r.height)*7}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*7}deg) translateZ(14px)`});
+c.addEventListener('pointerleave',()=>c.style.transform='')});
 })();
 </script>
 </body>
